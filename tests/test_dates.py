@@ -266,6 +266,11 @@ class TestHolidayMethods:
         assert shavuos_greg.holiday(prefix_day=True) == '1 Shavuos'
         assert shavuos.to_jd().holiday(prefix_day=True) == '1 Shavuos'
 
+    def test_omer(self):
+        assert HebrewDate(5786, 1, 1).omer() == 0
+        assert HebrewDate(5786, 1, 22).omer() == 7
+        assert HebrewDate(5786, 5, 1).omer() == 0
+
 
 def test_to_pydate():
     day = HebrewDate(5778, 6, 1)

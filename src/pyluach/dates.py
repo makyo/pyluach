@@ -189,6 +189,31 @@ class BaseDate(abc.ABC):
         """
         return self + (7 - self.weekday())
 
+    def omer(self):
+        """Returns the day of counting of the omer, or 0 if the date is not in
+        the period of the counting of the omer.
+
+        Returns
+        -------
+        int
+
+        Examples
+        --------
+        >>> heb_date = HebrewDate(5786, 1, 22)
+        >>> heb_date.omer()
+        7
+        >>> heb_date = HebrewDate(5786, 5, 1)
+        >>> heb_date.omer()
+        0
+        """
+        heb_date = self.to_heb()
+        this_pesach = HebrewDate(heb_date.year, 1, 15)
+        diff = heb_date - this_pesach
+        if this_pesach < heb_date and diff <= 49:
+            return diff
+        else:
+            return 0
+
     def _day_of_holiday(self, israel, hebrew=False):
         """Return the day of the holiday.
 
